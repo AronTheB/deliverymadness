@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://kgb8ha2f4fwe"]
+
+[ext_resource type="Script" uid="uid://c5hdvuvaonvve" path="res://Scenes/car.gd" id="1_go66d"]
+[ext_resource type="Texture2D" uid="uid://im4445s72dqq" path="res://Assets/10382282.png" id="1_wqo35"]
+[ext_resource type="Script" uid="uid://cvrpqsm480qd" path="res://Scenes/spritestack.gd" id="3_1sfmx"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_iqac1"]
+radius = 26.0
+height = 120.0
+
+[node name="Car" type="CharacterBody2D" unique_id=1507384482]
+script = ExtResource("1_go66d")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=100849745]
+rotation = 1.5707964
+scale = Vector2(0.019, 0.019)
+texture = ExtResource("1_wqo35")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=358229305]
+rotation = 1.5707964
+scale = Vector2(0.019, 0.019)
+script = ExtResource("3_1sfmx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1067198703]
+rotation = 1.5707964
+scale = Vector2(0.019, 0.019)
+shape = SubResource("CapsuleShape2D_iqac1")

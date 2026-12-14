@@ -3,25 +3,48 @@
 [ext_resource type="Script" uid="uid://c5hdvuvaonvve" path="res://Scenes/car.gd" id="1_go66d"]
 [ext_resource type="Texture2D" uid="uid://im4445s72dqq" path="res://Assets/10382282.png" id="1_wqo35"]
 [ext_resource type="Script" uid="uid://cvrpqsm480qd" path="res://Scenes/spritestack.gd" id="3_1sfmx"]
+[ext_resource type="Texture2D" uid="uid://bjy05bnn0nl45" path="res://Assets/car.png" id="4_yi23e"]
+[ext_resource type="Shader" uid="uid://cford3f0nph1v" path="res://Scenes/caroutline.gdshader" id="5_u41r7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iqac1"]
+shader = ExtResource("5_u41r7")
+shader_parameter/flat_color = Color(0.24705882, 0.14901961, 0.19215687, 1)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_iqac1"]
-radius = 26.0
-height = 120.0
+radius = 368.42105
+height = 1157.8948
 
 [node name="Car" type="CharacterBody2D" unique_id=1507384482]
 script = ExtResource("1_go66d")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=100849745]
+visible = false
 rotation = 1.5707964
 scale = Vector2(0.019, 0.019)
 texture = ExtResource("1_wqo35")
 
-[node name="Node2D" type="Node2D" parent="." unique_id=358229305]
+[node name="Stack" type="Node2D" parent="." unique_id=358229305]
+z_index = 2
 rotation = 1.5707964
-scale = Vector2(0.019, 0.019)
 script = ExtResource("3_1sfmx")
+sheet = ExtResource("4_yi23e")
+squash = 1.0
+spacing = 1.0
+
+[node name="StackOutline" type="Node2D" parent="." unique_id=1479415260]
+z_index = 1
+material = SubResource("ShaderMaterial_iqac1")
+rotation = 1.5707964
+scale = Vector2(1.2, 1.2)
+script = ExtResource("3_1sfmx")
+sheet = ExtResource("4_yi23e")
+squash = 1.0
+spacing = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1067198703]
 rotation = 1.5707964
 scale = Vector2(0.019, 0.019)
 shape = SubResource("CapsuleShape2D_iqac1")
+
+[node name="Camera2D" type="Camera2D" parent="CollisionShape2D" unique_id=527135591]
+zoom = Vector2(3, 3)

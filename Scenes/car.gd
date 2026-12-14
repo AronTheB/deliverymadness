@@ -10,16 +10,17 @@ extends CharacterBody2D
 @export var slip_speed = 400
 @export var traction_fast = 2.5
 @export var traction_slow = 10
+@onready var stack: Node2D=  $Stack
 
 var acceleration = Vector2.ZERO
 var steer_direction
 
 func _physics_process(delta):
 	acceleration = Vector2.ZERO
-	steer_direction = Input.get_axis("ui_left", "ui_right") * deg_to_rad(steering_angle)
-	if Input.is_action_pressed("ui_up"):
+	steer_direction = Input.get_axis("left", "right") * deg_to_rad(steering_angle)
+	if Input.is_action_pressed("forward"):
 		acceleration = transform.x * engine_power
-	if Input.is_action_pressed("ui_down"):
+	if Input.is_action_pressed("back"):
 		acceleration = transform.x * reverse_power
 	apply_friction(delta)
 	calculate_steering(delta)

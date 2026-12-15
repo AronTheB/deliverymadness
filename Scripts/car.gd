@@ -11,6 +11,7 @@ extends CharacterBody2D
 @export var traction_fast = 2.5
 @export var traction_slow = 10
 @onready var stack: Node2D=  $Stack
+@export var idle_turn = 5.0
 
 var acceleration = Vector2.ZERO
 var steer_direction
@@ -24,8 +25,12 @@ func _physics_process(delta):
 		acceleration = transform.x * reverse_power
 	apply_friction(delta)
 	calculate_steering(delta)
+	var idle = not Input.is_action_pressed("ui_up") and not Input.is_action_pressed("ui_down")
+	if idle and steer_direction != 0 and velocity.length() < 50:
+		rotation += steer_direction * idle_turn * delta
 	velocity += acceleration * delta
 	move_and_slide()
+	
 
 func apply_friction(delta):
 	if acceleration == Vector2.ZERO and velocity.length() < 5:

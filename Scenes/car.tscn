@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://kgb8ha2f4fwe"]
 
-[ext_resource type="Script" uid="uid://c5hdvuvaonvve" path="res://Scenes/car.gd" id="1_go66d"]
+[ext_resource type="Script" uid="uid://c5hdvuvaonvve" path="res://Scripts/car.gd" id="1_go66d"]
 [ext_resource type="Texture2D" uid="uid://im4445s72dqq" path="res://Assets/10382282.png" id="1_wqo35"]
-[ext_resource type="Script" uid="uid://cvrpqsm480qd" path="res://Scenes/spritestack.gd" id="3_1sfmx"]
+[ext_resource type="Script" uid="uid://cvrpqsm480qd" path="res://Scripts/spritestack.gd" id="3_1sfmx"]
 [ext_resource type="Texture2D" uid="uid://bjy05bnn0nl45" path="res://Assets/car.png" id="4_yi23e"]
-[ext_resource type="Shader" uid="uid://cford3f0nph1v" path="res://Scenes/caroutline.gdshader" id="5_u41r7"]
+[ext_resource type="Shader" uid="uid://cford3f0nph1v" path="res://Scripts/caroutline.gdshader" id="5_u41r7"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_iqac1"]
 shader = ExtResource("5_u41r7")

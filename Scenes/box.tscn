@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://d008icjni4yvr"]
+
+[ext_resource type="Script" uid="uid://bwff66b2nil81" path="res://Scenes/box.gd" id="1_xkb4e"]
+
+[sub_resource type="Gradient" id="Gradient_oyhfb"]
+offsets = PackedFloat32Array(0, 0.9819277)
+colors = PackedColorArray(1, 1, 1, 1, 0.94578314, 0.94578314, 0.94578314, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_iqac1"]
+gradient = SubResource("Gradient_oyhfb")
+width = 8
+height = 8
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iqac1"]
+size = Vector2(8, 8)
+
+[node name="Box" type="Area2D" unique_id=1902715242]
+script = ExtResource("1_xkb4e")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=71101162]
+texture = SubResource("GradientTexture2D_iqac1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=818370953]
+shape = SubResource("RectangleShape2D_iqac1")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

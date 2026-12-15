@@ -1,11 +1,24 @@
 extends Area2D
+class_name Box
 
+signal delivered(box)
 
-func _process(delta: float) -> void:
-	pass
-
+var dropoff_zone: Area2D
+var carried := false
+var done := false
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.is_in_group("car"):
-		print("CAAAARRRR")
-	pass # Replace with function body.
+	if carried or not body.is_in_group("car"):
+		return
+	carried = true
+	_attach_to.call_deferred(body)
+
+func _attach_to(car: Node2D) -> void:
+	reparent(car.get_node("CargoPoint"))
+	position = Vector2.ZERO
+
+func _on_area_entered(area: Area2D) -> void:
+	if done or area != dropoff_zone:
+		return
+	done = true
+	delivered.emit(self)

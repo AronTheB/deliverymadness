@@ -4,9 +4,9 @@ extends Node2D
 var zones: Array = []
 
 func _ready() -> void:
-	pass
+	zones = zones_root.get_children()
+	create_job()
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
 	
@@ -14,14 +14,21 @@ func create_job() -> void:
 	var picked = pick_two_zones()
 	var pickup_zone = picked[0]
 	var dropoff_zone = picked[1]
-	
+	print("pickup zone: " ,pickup_zone.name)
+	print("dropoff zone: " ,dropoff_zone.name)
 	zones = zones_root.get_children()
-	var location: Marker2D = zones.pick_random()
-	print(location)
+	var location: Area2D = pickup_zone
 	var spawned_box = box.instantiate()
-	spawned_box.position = location.global_position
 	add_child(spawned_box)
-
+	spawned_box.global_position = pickup_zone.global_position
+	spawned_box.dropoff_zone = dropoff_zone
+	spawned_box.delivered.connect(_on_box_delivered)
+	
+func _on_box_delivered(delivered_box) -> void:
+	print("new j*b")
+	delivered_box.queue_free()
+	create_job.call_deferred()
+	
 func pick_two_zones() -> Array:
 	var pool = zones.duplicate()
 	pool.shuffle()

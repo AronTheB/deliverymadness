@@ -3,8 +3,10 @@
 [ext_resource type="Texture2D" uid="uid://c6qqy8fpaje8y" path="res://Assets/tilemap_packed.png" id="1_gl6un"]
 [ext_resource type="PackedScene" uid="uid://kgb8ha2f4fwe" path="res://Scenes/car.tscn" id="2_j5yw3"]
 [ext_resource type="Texture2D" uid="uid://btjhbrtn3qif2" path="res://Assets/tilemap_packed_town.png" id="2_kldst"]
-[ext_resource type="Script" uid="uid://c0xg4qnh06cuw" path="res://Scenes/jobmanager.gd" id="4_kldst"]
+[ext_resource type="Script" uid="uid://c0xg4qnh06cuw" path="res://Scripts/jobmanager.gd" id="4_kldst"]
 [ext_resource type="PackedScene" uid="uid://d008icjni4yvr" path="res://Scenes/box.tscn" id="5_b2bpf"]
+[ext_resource type="PackedScene" uid="uid://jh4cvc3lfib4" path="res://Scenes/zone.tscn" id="6_7lihs"]
+[ext_resource type="FontFile" uid="uid://4lr4lh0nj6nb" path="res://BoldPixels.ttf" id="7_fgofq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b2bpf"]
 texture = ExtResource("1_gl6un")
@@ -479,6 +481,10 @@ texture = ExtResource("2_kldst")
 sources/0 = SubResource("TileSetAtlasSource_7lihs")
 sources/2 = SubResource("TileSetAtlasSource_fgofq")
 
+[sub_resource type="LabelSettings" id="LabelSettings_iqac1"]
+font = ExtResource("7_fgofq")
+font_size = 60
+
 [node name="Game" type="Node2D" unique_id=1805002621]
 
 [node name="TileHolder" type="Node2D" parent="." unique_id=385123392]
@@ -494,7 +500,7 @@ tile_set = SubResource("TileSet_5bkmv")
 [node name="Hitable" type="TileMapLayer" parent="TileHolder" unique_id=1127251259]
 
 [node name="Car" parent="." unique_id=1507384482 groups=["car"] instance=ExtResource("2_j5yw3")]
-position = Vector2(159, 108)
+position = Vector2(192, 108)
 wheel_base = 10
 engine_power = 200
 friction = 70
@@ -508,10 +514,28 @@ box = ExtResource("5_b2bpf")
 
 [node name="Zones" type="Node2D" parent="BoxSpawner" unique_id=1450761361]
 
-[node name="Pick" type="Marker2D" parent="BoxSpawner/Zones" unique_id=442910435]
-position = Vector2(56, 38)
+[node name="Zone" parent="BoxSpawner/Zones" unique_id=1534392175 instance=ExtResource("6_7lihs")]
+position = Vector2(57, 41)
 
-[node name="Pick2" type="Marker2D" parent="BoxSpawner/Zones" unique_id=175553048]
-position = Vector2(272, 38)
+[node name="Zone2" parent="BoxSpawner/Zones" unique_id=1262723820 instance=ExtResource("6_7lihs")]
+position = Vector2(121, 41)
+
+[node name="Zone3" parent="BoxSpawner/Zones" unique_id=1824115290 instance=ExtResource("6_7lihs")]
+position = Vector2(186, 41)
+
+[node name="Zone4" parent="BoxSpawner/Zones" unique_id=1463158967 instance=ExtResource("6_7lihs")]
+position = Vector2(272, 42)
+
+[node name="Zone5" parent="BoxSpawner/Zones" unique_id=1491008343 instance=ExtResource("6_7lihs")]
+position = Vector2(353, 42)
 
 [node name="Timer" type="Timer" parent="BoxSpawner" unique_id=433367272]
+
+[node name="Control" type="CanvasLayer" parent="." unique_id=1090472107]
+
+[node name="Label" type="Label" parent="Control" unique_id=1784826404]
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 57.0
+offset_bottom = 57.0
+label_settings = SubResource("LabelSettings_iqac1")

@@ -24,7 +24,7 @@ scale = Vector2(0.019, 0.019)
 texture = ExtResource("1_wqo35")
 
 [node name="Stack" type="Node2D" parent="." unique_id=358229305]
-z_index = 2
+z_index = 4
 rotation = 1.5707964
 script = ExtResource("3_1sfmx")
 sheet = ExtResource("4_yi23e")
@@ -32,7 +32,7 @@ squash = 1.0
 spacing = 1.0
 
 [node name="StackOutline" type="Node2D" parent="." unique_id=1479415260]
-z_index = 1
+z_index = 3
 material = SubResource("ShaderMaterial_iqac1")
 rotation = 1.5707964
 scale = Vector2(1.2, 1.2)

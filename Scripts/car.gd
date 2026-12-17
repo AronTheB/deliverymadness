@@ -26,7 +26,7 @@ func _physics_process(delta):
 	apply_friction(delta)
 	calculate_steering(delta)
 	var idle = not Input.is_action_pressed("ui_up") and not Input.is_action_pressed("ui_down")
-	if idle and steer_direction != 0 and velocity.length() < 50:
+	if idle and steer_direction != 0 and velocity.length() < 15:
 		rotation += steer_direction * idle_turn * delta
 	velocity += acceleration * delta
 	move_and_slide()

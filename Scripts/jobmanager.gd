@@ -2,6 +2,9 @@ extends Node2D
 @export var box: PackedScene
 @onready var zones_root: Node2D = $Zones
 var zones: Array = []
+@export var label: Label
+
+var int_score := 0
 
 func _ready() -> void:
 	zones = zones_root.get_children()
@@ -14,6 +17,7 @@ func create_job() -> void:
 	var picked = pick_two_zones()
 	var pickup_zone = picked[0]
 	var dropoff_zone = picked[1]
+	dropoff_zone
 	print("pickup zone: " ,pickup_zone.name)
 	print("dropoff zone: " ,dropoff_zone.name)
 	zones = zones_root.get_children()
@@ -24,7 +28,13 @@ func create_job() -> void:
 	spawned_box.dropoff_zone = dropoff_zone
 	spawned_box.delivered.connect(_on_box_delivered)
 	
+	var distance = pickup_zone.global_position.distance_to(dropoff_zone.global_position)
+	var score = distance/10
+	int_score += score
+	print(score)
+	
 func _on_box_delivered(delivered_box) -> void:
+	label.text = "Score: %d" % int_score
 	print("new j*b")
 	delivered_box.queue_free()
 	create_job.call_deferred()

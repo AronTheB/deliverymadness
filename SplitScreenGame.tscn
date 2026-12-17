@@ -1,8 +1,12 @@
 [gd_scene format=3 uid="uid://jcw0v0hxir1k"]
 
 [ext_resource type="PackedScene" uid="uid://tvgevpq72kps" path="res://Scenes/Game.tscn" id="1_4kcs6"]
+[ext_resource type="Script" uid="uid://dlbgqc88fy3a6" path="res://split_screen_game.gd" id="1_rl6k6"]
+[ext_resource type="Script" uid="uid://cr73boge1agh6" path="res://Map.gd" id="3_cilgw"]
 
-[node name="Node" type="Node" unique_id=1775268424]
+[node name="Node" type="Node" unique_id=1775268424 node_paths=PackedStringArray("right_vp")]
+script = ExtResource("1_rl6k6")
+right_vp = NodePath("HBoxContainer/RigthContainer/RightViewport")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1020662660]
 anchors_preset = 15
@@ -10,6 +14,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_constants/separation = 0
 
 [node name="LeftContainer" type="SubViewportContainer" parent="HBoxContainer" unique_id=433163829]
@@ -18,13 +23,13 @@ layout_mode = 2
 size_flags_horizontal = 3
 stretch = true
 
-[node name="SubViewport" type="SubViewport" parent="HBoxContainer/LeftContainer" unique_id=1138444871]
+[node name="LeftViewport" type="SubViewport" parent="HBoxContainer/LeftContainer" unique_id=1138444871]
 handle_input_locally = false
 audio_listener_enable_2d = true
 size = Vector2i(574, 648)
 render_target_update_mode = 4
 
-[node name="Game" parent="HBoxContainer/LeftContainer/SubViewport" unique_id=1805002621 instance=ExtResource("1_4kcs6")]
+[node name="Game" parent="HBoxContainer/LeftContainer/LeftViewport" unique_id=1805002621 instance=ExtResource("1_4kcs6")]
 texture_filter = 1
 
 [node name="ColorRect" type="ColorRect" parent="HBoxContainer" unique_id=2146016541]
@@ -35,13 +40,13 @@ layout_mode = 2
 texture_filter = 1
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_filter = 0
 stretch = true
 
-[node name="SubViewport" type="SubViewport" parent="HBoxContainer/RigthContainer" unique_id=1946929017]
-handle_input_locally = false
+[node name="RightViewport" type="SubViewport" parent="HBoxContainer/RigthContainer" unique_id=1946929017]
 audio_listener_enable_2d = true
 size = Vector2i(574, 648)
 render_target_update_mode = 4
 
-[node name="Game" parent="HBoxContainer/RigthContainer/SubViewport" unique_id=943454163 instance=ExtResource("1_4kcs6")]
-texture_filter = 1
+[node name="Camera2D" type="Camera2D" parent="HBoxContainer/RigthContainer/RightViewport" unique_id=521503201]
+script = ExtResource("3_cilgw")

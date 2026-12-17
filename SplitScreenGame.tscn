@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://jcw0v0hxir1k"]
+
+[ext_resource type="PackedScene" uid="uid://tvgevpq72kps" path="res://Scenes/Game.tscn" id="1_4kcs6"]
+
+[node name="Node" type="Node" unique_id=1775268424]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1020662660]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="LeftContainer" type="SubViewportContainer" parent="HBoxContainer" unique_id=433163829]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="HBoxContainer/LeftContainer" unique_id=1138444871]
+handle_input_locally = false
+audio_listener_enable_2d = true
+size = Vector2i(574, 648)
+render_target_update_mode = 4
+
+[node name="Game" parent="HBoxContainer/LeftContainer/SubViewport" unique_id=1805002621 instance=ExtResource("1_4kcs6")]
+texture_filter = 1
+
+[node name="ColorRect" type="ColorRect" parent="HBoxContainer" unique_id=2146016541]
+custom_minimum_size = Vector2(4, 0)
+layout_mode = 2
+
+[node name="RigthContainer" type="SubViewportContainer" parent="HBoxContainer" unique_id=422917880]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="HBoxContainer/RigthContainer" unique_id=1946929017]
+handle_input_locally = false
+audio_listener_enable_2d = true
+size = Vector2i(574, 648)
+render_target_update_mode = 4
+
+[node name="Game" parent="HBoxContainer/RigthContainer/SubViewport" unique_id=943454163 instance=ExtResource("1_4kcs6")]
+texture_filter = 1

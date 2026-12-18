@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dy0dgqqgn748v" path="res://Assets/PickupBox.png" id="1_avmra"]
 [ext_resource type="Script" uid="uid://bwff66b2nil81" path="res://Scenes/box.gd" id="1_up3cu"]
 [ext_resource type="Texture2D" uid="uid://c5gciqew32kqt" path="res://Assets/DropoffBox.png" id="2_4hnuj"]
+[ext_resource type="Texture2D" uid="uid://dl77cowqjbucs" path="res://Assets/box.png" id="4_2ev6g"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rongr"]
 size = Vector2(24, 18)
@@ -165,3 +166,11 @@ autoplay = "default"
 [node name="Dropoff" type="AnimatedSprite2D" parent="." unique_id=1352620193]
 visible = false
 sprite_frames = SubResource("SpriteFrames_bx0sc")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1747359793 groups=["icon"]]
+visible = false
+visibility_layer = 2
+z_index = 1
+position = Vector2(0.5, -3.5)
+scale = Vector2(1.0625, 1.0625)
+texture = ExtResource("4_2ev6g")

@@ -4,6 +4,7 @@ class_name Box
 
 signal delivered(box)
 
+var pickup_zone: Area2D
 var dropoff_zone: Area2D
 var carried := false
 var done := false
@@ -12,9 +13,19 @@ func _on_body_entered(body: Node2D) -> void:
 	if carried or not body.is_in_group("car"):
 		return
 	carried = true
+	_attach_to.call_deferred(body)
+	
+
+func _attach_to(car: Node2D) -> void:
+	reparent(car.get_node("CargoPoint"))
+	position = Vector2.ZERO
 
 func _on_area_entered(area: Area2D) -> void:
+	if carried:
+		area.get_node("Pickup").hide()
+		area.get_node("Icon").hide()
 	if done or area != dropoff_zone:
 		return
 	done = true
 	delivered.emit(self)
+	

@@ -22,6 +22,8 @@ func create_job() -> void:
 	current_pickup = pickup_zone
 	current_dropoff = dropoff_zone
 	pickup_zone.get_node("Pickup").show()
+	pickup_zone.get_node("Icon").show()
+	dropoff_zone.get_node("Dropoff").show()
 	print("pickup zone: " ,pickup_zone.name)
 	print("dropoff zone: " ,dropoff_zone.name)
 	zones = zones_root.get_children()

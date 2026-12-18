@@ -1,0 +1,10 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://cq51t44hfkp4v"]
+
+[ext_resource type="FontFile" uid="uid://4lr4lh0nj6nb" path="res://BoldPixels.ttf" id="1_wymq1"]
+
+[resource]
+paragraph_spacing = -10.0
+font = ExtResource("1_wymq1")
+font_size = 60
+outline_size = 27
+outline_color = Color(0.24705882, 0.14901961, 0.19215687, 1)

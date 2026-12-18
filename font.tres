@@ -3,6 +3,7 @@
 [ext_resource type="FontFile" uid="uid://4lr4lh0nj6nb" path="res://BoldPixels.ttf" id="1_7j002"]
 
 [resource]
+paragraph_spacing = -30.0
 font = ExtResource("1_7j002")
 font_size = 60
 outline_size = 27

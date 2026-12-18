@@ -7,8 +7,8 @@
 [ext_resource type="Script" uid="uid://c0xg4qnh06cuw" path="res://Scripts/jobmanager.gd" id="4_kldst"]
 [ext_resource type="PackedScene" uid="uid://d008icjni4yvr" path="res://Scenes/box.tscn" id="5_b2bpf"]
 [ext_resource type="PackedScene" uid="uid://jh4cvc3lfib4" path="res://Scenes/zone.tscn" id="6_7lihs"]
-[ext_resource type="LabelSettings" uid="uid://bjwavei8ufl2n" path="res://font.tres" id="7_2irst"]
 [ext_resource type="Texture2D" uid="uid://dl77cowqjbucs" path="res://Assets/box.png" id="8_2irst"]
+[ext_resource type="LabelSettings" uid="uid://cq51t44hfkp4v" path="res://TUTFONT.tres" id="8_71axn"]
 [ext_resource type="AudioStream" uid="uid://dnpth2cf0033b" path="res://Assets/SFX/SwitchWithMeTheme.ogg" id="10_71axn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b2bpf"]
@@ -1439,7 +1439,7 @@ bus = &"SFX"
 [node name="BoxSpawner" type="Node2D" parent="." unique_id=238828852 node_paths=PackedStringArray("label")]
 script = ExtResource("4_kldst")
 box = ExtResource("5_b2bpf")
-label = NodePath("../Control/Label")
+label = NodePath("../Control/Score")
 
 [node name="Zones" type="Node2D" parent="BoxSpawner" unique_id=1450761361]
 
@@ -1514,13 +1514,13 @@ position = Vector2(-61, -304)
 
 [node name="Control" type="CanvasLayer" parent="." unique_id=1090472107]
 
-[node name="Label" type="Label" parent="Control" unique_id=1784826404]
+[node name="Score" type="Label" parent="Control" unique_id=1784826404 groups=["ui"]]
 offset_left = 11.0
 offset_top = 3.0
 offset_right = 180.0
 offset_bottom = 57.0
-text = "SCORE: 120"
-label_settings = ExtResource("7_2irst")
+text = "SCORE:"
+label_settings = ExtResource("8_71axn")
 
 [node name="TextureRect" type="TextureRect" parent="Control" unique_id=93038287 groups=["Trunk"]]
 visible = false
@@ -1535,7 +1535,7 @@ offset_bottom = -46.0
 grow_vertical = 0
 texture = ExtResource("8_2irst")
 
-[node name="Label2" type="Label" parent="Control" unique_id=516494635]
+[node name="Trunk" type="Label" parent="Control" unique_id=516494635 groups=["ui"]]
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -1545,7 +1545,7 @@ offset_right = 182.0
 offset_bottom = -8.0
 grow_vertical = 0
 text = "TRUNK"
-label_settings = ExtResource("7_2irst")
+label_settings = ExtResource("8_71axn")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=332665027]
 stream = ExtResource("10_71axn")

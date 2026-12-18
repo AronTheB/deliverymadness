@@ -3,6 +3,30 @@
 [ext_resource type="PackedScene" uid="uid://tvgevpq72kps" path="res://Scenes/Game.tscn" id="1_4kcs6"]
 [ext_resource type="Script" uid="uid://dlbgqc88fy3a6" path="res://split_screen_game.gd" id="1_rl6k6"]
 [ext_resource type="Script" uid="uid://cr73boge1agh6" path="res://Map.gd" id="3_cilgw"]
+[ext_resource type="Script" uid="uid://c1dp7kdyq1oyu" path="res://Tutorial.gd" id="4_3iewo"]
+[ext_resource type="LabelSettings" uid="uid://bjwavei8ufl2n" path="res://font.tres" id="4_dy5nl"]
+[ext_resource type="FontFile" uid="uid://4lr4lh0nj6nb" path="res://BoldPixels.ttf" id="5_3iewo"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_xlfwb"]
+paragraph_spacing = -15.0
+font = ExtResource("5_3iewo")
+font_size = 30
+outline_size = 27
+outline_color = Color(0.24705882, 0.14901961, 0.19215687, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_wymq1"]
+paragraph_spacing = -10.0
+font = ExtResource("5_3iewo")
+font_size = 30
+outline_size = 27
+outline_color = Color(0.24705882, 0.14901961, 0.19215687, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_qa47q"]
+paragraph_spacing = -10.0
+font = ExtResource("5_3iewo")
+font_size = 30
+outline_size = 27
+outline_color = Color(0.24705882, 0.14901961, 0.19215687, 1)
 
 [node name="Node" type="Node" unique_id=1775268424 node_paths=PackedStringArray("right_vp")]
 script = ExtResource("1_rl6k6")
@@ -59,3 +83,76 @@ limit_bottom = 500
 script = ExtResource("3_cilgw")
 min_zoom = 1.0
 icon_base = 3.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=950858737]
+script = ExtResource("4_3iewo")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=759502812]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LeftColor" type="ColorRect" parent="CanvasLayer/HBoxContainer" unique_id=18626055]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+color = Color(0, 0, 0, 0.8156863)
+
+[node name="RightColor" type="ColorRect" parent="CanvasLayer/HBoxContainer" unique_id=332097855]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+color = Color(0, 0, 0, 0.8156863)
+
+[node name="LeftText" type="Label" parent="CanvasLayer" unique_id=217581956]
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 2
+label_settings = SubResource("LabelSettings_xlfwb")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="RightText" type="Label" parent="CanvasLayer" unique_id=1643736536]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "HELLO"
+label_settings = SubResource("LabelSettings_wymq1")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="MiddleText" type="Label" parent="CanvasLayer" unique_id=475713122]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "HELLO"
+label_settings = ExtResource("4_dy5nl")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="SkipText" type="Label" parent="CanvasLayer" unique_id=322295787]
+anchors_preset = -1
+anchor_top = 0.9
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "HELLO"
+label_settings = SubResource("LabelSettings_qa47q")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

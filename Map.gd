@@ -1,6 +1,6 @@
 extends Camera2D
 
-@export var zoom_speed := 1
+@export var zoom_speed := 1.1
 @export var min_zoom:= 0.1
 @export var max_zoom: = 3.0
 var dragging := false
@@ -10,7 +10,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		match event.button_index:
 			MOUSE_BUTTON_LEFT:
 				dragging = event.pressed
+			MOUSE_BUTTON_WHEEL_UP:
+				zoom_at_cursor(zoom_speed)
+			MOUSE_BUTTON_WHEEL_DOWN:
+				zoom_at_cursor(1.0 / zoom_speed )
+				
 	if event is InputEventMouseMotion and dragging:
 		position -= event.relative
-		print("dragging, pos: ", position)
 				
+
+func zoom_at_cursor(factor: float) -> void:
+	var before := get_global_mouse_position()
+	var z := clampf(zoom.x * factor, min_zoom, max_zoom)
+	zoom = Vector2(z, z)
+	position += before - get_global_mouse_position()

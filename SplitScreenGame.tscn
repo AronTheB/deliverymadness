@@ -51,9 +51,11 @@ size = Vector2i(574, 648)
 render_target_update_mode = 4
 
 [node name="Camera2D" type="Camera2D" parent="HBoxContainer/RigthContainer/RightViewport" unique_id=521503201]
+zoom = Vector2(1.5, 1.5)
 limit_left = -600
 limit_top = -500
 limit_right = 600
 limit_bottom = 500
 script = ExtResource("3_cilgw")
-min_zoom = 0.67
+min_zoom = 1.0
+icon_base = 3.0

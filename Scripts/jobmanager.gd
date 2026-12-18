@@ -23,7 +23,11 @@ func create_job() -> void:
 	current_dropoff = dropoff_zone
 	pickup_zone.get_node("Pickup").show()
 	pickup_zone.get_node("Icon").show()
+	pickup_zone.get_node("Icon").modulate = Color("#ffff38")
 	dropoff_zone.get_node("Dropoff").show()
+	dropoff_zone.get_node("Icon").show()
+	dropoff_zone.get_node("Icon").modulate = Color("#00f63e")
+
 	print("pickup zone: " ,pickup_zone.name)
 	print("dropoff zone: " ,dropoff_zone.name)
 	zones = zones_root.get_children()

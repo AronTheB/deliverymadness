@@ -12,9 +12,13 @@ extends CharacterBody2D
 @export var traction_slow = 10
 @onready var stack: Node2D=  $Stack
 @export var idle_turn = 5.0
+@onready var engine_sound: AudioStreamPlayer = $EngineSound
 
 var acceleration = Vector2.ZERO
 var steer_direction
+
+func _ready() -> void:
+	engine_sound.play()
 
 func _physics_process(delta):
 	acceleration = Vector2.ZERO
@@ -23,10 +27,13 @@ func _physics_process(delta):
 		acceleration = transform.x * engine_power
 	if Input.is_action_pressed("back"):
 		acceleration = transform.x * reverse_power
+	var speed_ratio := clampf(velocity.length() / 600.0, 0.0, 1.0)
+	engine_sound.pitch_scale = lerpf(0.6, 1.8, speed_ratio)
+	engine_sound.volume_db = lerpf(-30, -16, speed_ratio)
 	apply_friction(delta)
 	calculate_steering(delta)
 	var idle = not Input.is_action_pressed("ui_up") and not Input.is_action_pressed("ui_down")
-	if idle and steer_direction != 0 and velocity.length() < 15:
+	if idle and steer_direction != 0 and velocity.length() < 35:
 		rotation += steer_direction * idle_turn * delta
 	velocity += acceleration * delta
 	move_and_slide()

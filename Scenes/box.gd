@@ -14,6 +14,8 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 	carried = true
 	_attach_to.call_deferred(body)
+	for icon in get_tree().get_nodes_in_group("Trunk"):
+		icon.visible = true
 	
 
 func _attach_to(car: Node2D) -> void:
@@ -28,4 +30,6 @@ func _on_area_entered(area: Area2D) -> void:
 		return
 	done = true
 	delivered.emit(self)
+	for icon in get_tree().get_nodes_in_group("Trunk"):
+		icon.visible = false
 	

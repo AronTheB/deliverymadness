@@ -1,35 +1,36 @@
 [gd_scene format=3 uid="uid://jcw0v0hxir1k"]
 
-[ext_resource type="PackedScene" uid="uid://tvgevpq72kps" path="res://Scenes/Game.tscn" id="1_4kcs6"]
-[ext_resource type="Script" uid="uid://dlbgqc88fy3a6" path="res://split_screen_game.gd" id="1_rl6k6"]
-[ext_resource type="Script" uid="uid://cr73boge1agh6" path="res://Map.gd" id="3_cilgw"]
-[ext_resource type="Script" uid="uid://c1dp7kdyq1oyu" path="res://Tutorial.gd" id="4_3iewo"]
-[ext_resource type="LabelSettings" uid="uid://bjwavei8ufl2n" path="res://font.tres" id="4_dy5nl"]
-[ext_resource type="FontFile" uid="uid://4lr4lh0nj6nb" path="res://BoldPixels.ttf" id="5_3iewo"]
+[ext_resource type="Script" uid="uid://dlbgqc88fy3a6" path="res://Scripts/splitscreen.gd" id="1_3i3s1"]
+[ext_resource type="PackedScene" uid="uid://tvgevpq72kps" path="res://Scenes/Game.tscn" id="2_qffvl"]
+[ext_resource type="Script" uid="uid://cr73boge1agh6" path="res://Scripts/Map.gd" id="3_qffvl"]
+[ext_resource type="Script" uid="uid://c1dp7kdyq1oyu" path="res://Scripts/tutorialandui.gd" id="4_2clt0"]
+[ext_resource type="FontFile" uid="uid://4lr4lh0nj6nb" path="res://BoldPixels.ttf" id="5_shanr"]
+[ext_resource type="LabelSettings" uid="uid://bjwavei8ufl2n" path="res://font.tres" id="6_v865f"]
+[ext_resource type="Script" uid="uid://dnhhrh7ioencv" path="res://Scripts/maintimer.gd" id="7_qffvl"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_xlfwb"]
 paragraph_spacing = -15.0
-font = ExtResource("5_3iewo")
+font = ExtResource("5_shanr")
 font_size = 30
 outline_size = 27
 outline_color = Color(0.24705882, 0.14901961, 0.19215687, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_wymq1"]
 paragraph_spacing = -10.0
-font = ExtResource("5_3iewo")
+font = ExtResource("5_shanr")
 font_size = 30
 outline_size = 27
 outline_color = Color(0.24705882, 0.14901961, 0.19215687, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_qa47q"]
 paragraph_spacing = -10.0
-font = ExtResource("5_3iewo")
+font = ExtResource("5_shanr")
 font_size = 30
 outline_size = 27
 outline_color = Color(0.24705882, 0.14901961, 0.19215687, 1)
 
 [node name="Node" type="Node" unique_id=1775268424 node_paths=PackedStringArray("right_vp")]
-script = ExtResource("1_rl6k6")
+script = ExtResource("1_3i3s1")
 right_vp = NodePath("HBoxContainer/RigthContainer/RightViewport")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1020662660]
@@ -54,7 +55,7 @@ canvas_cull_mask = 4294967293
 size = Vector2i(574, 648)
 render_target_update_mode = 4
 
-[node name="Game" parent="HBoxContainer/LeftContainer/LeftViewport" unique_id=1805002621 instance=ExtResource("1_4kcs6")]
+[node name="Game" parent="HBoxContainer/LeftContainer/LeftViewport" unique_id=1805002621 instance=ExtResource("2_qffvl")]
 texture_filter = 1
 
 [node name="ColorRect" type="ColorRect" parent="HBoxContainer" unique_id=2146016541]
@@ -80,12 +81,13 @@ limit_left = -600
 limit_top = -500
 limit_right = 600
 limit_bottom = 500
-script = ExtResource("3_cilgw")
+script = ExtResource("3_qffvl")
 min_zoom = 1.0
 icon_base = 3.0
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=950858737]
-script = ExtResource("4_3iewo")
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=950858737 node_paths=PackedStringArray("game_timer")]
+script = ExtResource("4_2clt0")
+game_timer = NodePath("Timer/Timer")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=759502812]
 anchors_preset = 15
@@ -140,10 +142,27 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "HELLO"
-label_settings = ExtResource("4_dy5nl")
+label_settings = ExtResource("6_v865f")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
+
+[node name="Timer" type="Label" parent="CanvasLayer" unique_id=368171732 groups=["ui"]]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.11
+grow_horizontal = 2
+grow_vertical = 2
+text = "3:00"
+label_settings = ExtResource("6_v865f")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+script = ExtResource("7_qffvl")
+
+[node name="Timer" type="Timer" parent="CanvasLayer/Timer" unique_id=1667108770]
+wait_time = 3.772
+one_shot = true
 
 [node name="SkipText" type="Label" parent="CanvasLayer" unique_id=322295787]
 anchors_preset = -1
@@ -157,3 +176,9 @@ label_settings = SubResource("LabelSettings_qa47q")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
+
+[node name="Timer2" type="Timer" parent="CanvasLayer" unique_id=1645867316]
+
+[connection signal="over" from="CanvasLayer/Timer" to="CanvasLayer" method="_on_timer_over"]
+[connection signal="timeout" from="CanvasLayer/Timer/Timer" to="CanvasLayer/Timer" method="_on_timer_timeout"]
+[connection signal="timeout" from="CanvasLayer/Timer2" to="CanvasLayer" method="_on_timer_2_timeout"]

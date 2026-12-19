@@ -7,10 +7,13 @@ var current_pickup: Area2D
 var current_dropoff: Area2D
 
 var int_score := 0
+@export var base_score:= 5
 
 func _ready() -> void:
 	zones = zones_root.get_children()
+	label.text = "Score: %d" % int_score 
 	create_job()
+	
 
 func _process(delta: float) -> void:
 	pass
@@ -39,19 +42,25 @@ func create_job() -> void:
 	
 	var distance = pickup_zone.global_position.distance_to(dropoff_zone.global_position)
 	var score = distance/10
-	int_score += score
+	Manager.score += score + base_score
 	print(score)
 	
 func _on_box_delivered(delivered_box) -> void:
-	label.text = "Score: %d" % int_score
+	label.text = "Score: %d" % Manager.score 
 	print("new j*b")
 	delivered_box.queue_free()
-	create_job.call_deferred()
 	current_dropoff.get_node("Dropoff").hide()
 	current_dropoff.get_node("DropoffIcon").hide()
+	create_job.call_deferred()
 
-	
 func pick_two_zones() -> Array:
 	var pool = zones.duplicate()
 	pool.shuffle()
-	return [pool[0], pool[1]]
+	var pickup = null
+	for zone in pool:
+		if zone != current_dropoff:
+			pickup = zone
+			break
+	pool.erase(pickup)
+	var dropoff = pool[0]
+	return [pickup, dropoff]

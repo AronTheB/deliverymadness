@@ -6,7 +6,10 @@ extends CanvasLayer
 @onready var right_text: Label = $RightText
 @onready var middle_text: Label = $MiddleText
 @onready var skip_text: Label = $SkipText
+@onready var timer: Timer = $Timer2
+@export var game_timer: Timer
 var current_part = 0
+var count := 3
 
 func _ready() -> void:
 	left_color.modulate.a = 0
@@ -41,6 +44,8 @@ var texts = [
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
+		if current_part == 5:
+			return
 		if event.keycode == KEY_SPACE:
 			current_part += 1
 			left_text.text = ""
@@ -70,11 +75,38 @@ func update_tutorial() -> void:
 		middle_text.text = texts[current_part]
 		right_color.modulate.a = 0.7
 		left_color.modulate.a = 0.7
-		for ui in get_tree().get_nodes_in_group("ui"):
-			ui.visible = true
+		
 	elif current_part == 5:
 		left_color.modulate.a = 0
 		right_color.modulate.a = 0
 		skip_text.visible = false
+		timer.start()
+		middle_text.text = "3"
+		middle_text.pivot_offset = middle_text.size / 2
+		middle_text.scale = Vector2(2, 2)
+
+
+func _on_timer_2_timeout() -> void:
+	count -= 1
+	if count > 0:
+		middle_text.text = str(count)
+	elif count == 0:
+		for ui in get_tree().get_nodes_in_group("ui"):
+			ui.visible = true
+		middle_text.text = "GO!"
+		timer.wait_time = 0.6
 	else:
-		skip_text.visible = false
+		game_timer.start()
+		timer.stop()
+		middle_text.hide()
+		
+
+func _on_timer_over() -> void:
+	var final_score: int = Manager.score
+	middle_text.text = "Time's up!\nScore: %d" % final_score
+	middle_text.label_settings.paragraph_spacing = 0
+	middle_text.show()
+	middle_text.scale = Vector2.ONE
+	get_tree().paused = true
+	
+	

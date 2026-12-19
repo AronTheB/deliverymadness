@@ -25,7 +25,7 @@ func _attach_to(car: Node2D) -> void:
 func _on_area_entered(area: Area2D) -> void:
 	if carried:
 		area.get_node("Pickup").hide()
-		area.get_node("Icon").hide()
+		area.get_node("PickupIcon").hide()
 	if done or area != dropoff_zone:
 		return
 	done = true

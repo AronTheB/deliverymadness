@@ -42,14 +42,14 @@ var texts = [
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_SPACE:
-			if current_part < texts.size() - 1:
-				current_part += 1
-				left_text.text = ""
-				right_text.text = ""
-				middle_text.text = ""
-				right_color.modulate.a = 0.0
-				left_color.modulate.a = 0.0
-				update_tutorial()
+			current_part += 1
+			left_text.text = ""
+			right_text.text = ""
+			middle_text.text = ""
+			right_color.modulate.a = 0.0
+			left_color.modulate.a = 0.0
+			update_tutorial()
+			print(current_part)
 				
 func update_tutorial() -> void:
 	if current_part == 0:
@@ -64,9 +64,17 @@ func update_tutorial() -> void:
 		left_color.modulate.a = 0.7
 	elif current_part == 3:
 		middle_text.text = texts[current_part]
+		right_color.modulate.a = 0.7
+		left_color.modulate.a = 0.7
 	elif current_part == 4:
 		middle_text.text = texts[current_part]
+		right_color.modulate.a = 0.7
+		left_color.modulate.a = 0.7
 		for ui in get_tree().get_nodes_in_group("ui"):
 			ui.visible = true
+	elif current_part == 5:
+		left_color.modulate.a = 0
+		right_color.modulate.a = 0
+		skip_text.visible = false
 	else:
 		skip_text.visible = false

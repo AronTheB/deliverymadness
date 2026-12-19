@@ -22,11 +22,10 @@ func create_job() -> void:
 	current_pickup = pickup_zone
 	current_dropoff = dropoff_zone
 	pickup_zone.get_node("Pickup").show()
-	pickup_zone.get_node("Icon").show()
-	pickup_zone.get_node("Icon").modulate = Color("#ffff38")
+	pickup_zone.get_node("PickupIcon").show()
+	pickup_zone.get_node("PickupIcon").modulate = Color("#ffff38")
 	dropoff_zone.get_node("Dropoff").show()
-	dropoff_zone.get_node("Icon").show()
-	dropoff_zone.get_node("Icon").modulate = Color("#00f63e")
+	dropoff_zone.get_node("DropoffIcon").show()
 
 	print("pickup zone: " ,pickup_zone.name)
 	print("dropoff zone: " ,dropoff_zone.name)
@@ -49,6 +48,7 @@ func _on_box_delivered(delivered_box) -> void:
 	delivered_box.queue_free()
 	create_job.call_deferred()
 	current_dropoff.get_node("Dropoff").hide()
+	current_dropoff.get_node("DropoffIcon").hide()
 
 	
 func pick_two_zones() -> Array:

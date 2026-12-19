@@ -114,6 +114,7 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 2
+text = "HELLO"
 label_settings = SubResource("LabelSettings_xlfwb")
 horizontal_alignment = 1
 vertical_alignment = 1

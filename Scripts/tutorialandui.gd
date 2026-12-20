@@ -8,6 +8,7 @@ extends CanvasLayer
 @onready var skip_text: Label = $SkipText
 @onready var timer: Timer = $Timer2
 @export var game_timer: Timer
+@onready var buttons: Control = $Buttons
 var current_part = 0
 var count := 3
 
@@ -21,6 +22,11 @@ func _ready() -> void:
 	update_tutorial()
 	for ui in get_tree().get_nodes_in_group("ui"):
 		ui.visible = false
+	if Manager.tutorial_played:
+			current_part = 5
+			update_tutorial()
+	Manager.game_over = false
+	
 
 
 
@@ -46,6 +52,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if current_part == 5:
 			return
+		
 		if event.keycode == KEY_SPACE:
 			current_part += 1
 			left_text.text = ""
@@ -95,6 +102,8 @@ func _on_timer_2_timeout() -> void:
 			ui.visible = true
 		middle_text.text = "GO!"
 		timer.wait_time = 0.6
+		var spawner: Node2D = get_tree().get_first_node_in_group("spawner")
+		spawner.visible = true
 	else:
 		game_timer.start()
 		timer.stop()
@@ -107,6 +116,10 @@ func _on_timer_over() -> void:
 	middle_text.label_settings.paragraph_spacing = 0
 	middle_text.show()
 	middle_text.scale = Vector2.ONE
-	get_tree().paused = true
+	Manager.game_over = true
+	Manager.score = 0
+	for ui in get_tree().get_nodes_in_group("ui"):
+			ui.visible = false
+	buttons.visible = true
 	
 	

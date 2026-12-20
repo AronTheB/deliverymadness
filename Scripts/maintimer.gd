@@ -17,5 +17,4 @@ func _process(delta: float) -> void:
 
 func _on_timer_timeout() -> void:
 	self.text = "0:00"
-	
 	over.emit()

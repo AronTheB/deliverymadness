@@ -7,6 +7,7 @@
 [ext_resource type="FontFile" uid="uid://4lr4lh0nj6nb" path="res://BoldPixels.ttf" id="5_shanr"]
 [ext_resource type="LabelSettings" uid="uid://bjwavei8ufl2n" path="res://font.tres" id="6_v865f"]
 [ext_resource type="Script" uid="uid://dnhhrh7ioencv" path="res://Scripts/maintimer.gd" id="7_qffvl"]
+[ext_resource type="Script" uid="uid://c472f6fdv1dql" path="res://Scenes/end_of_round_buttons.gd" id="8_2clt0"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_xlfwb"]
 paragraph_spacing = -15.0
@@ -136,9 +137,9 @@ vertical_alignment = 1
 autowrap_mode = 3
 
 [node name="MiddleText" type="Label" parent="CanvasLayer" unique_id=475713122]
-anchors_preset = 15
+anchors_preset = -1
 anchor_right = 1.0
-anchor_bottom = 1.0
+anchor_bottom = 0.86
 grow_horizontal = 2
 grow_vertical = 2
 text = "HELLO"
@@ -161,7 +162,7 @@ autowrap_mode = 3
 script = ExtResource("7_qffvl")
 
 [node name="Timer" type="Timer" parent="CanvasLayer/Timer" unique_id=1667108770]
-wait_time = 3.772
+wait_time = 150.0
 one_shot = true
 
 [node name="SkipText" type="Label" parent="CanvasLayer" unique_id=322295787]
@@ -179,6 +180,54 @@ autowrap_mode = 3
 
 [node name="Timer2" type="Timer" parent="CanvasLayer" unique_id=1645867316]
 
+[node name="Buttons" type="Control" parent="CanvasLayer" unique_id=1977504028]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("8_2clt0")
+
+[node name="Replay" type="Button" parent="CanvasLayer/Buttons" unique_id=619125271]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.632
+anchor_right = 0.5
+anchor_bottom = 0.632
+offset_left = 420.5
+offset_top = 345.756
+offset_right = 691.5
+offset_bottom = 422.756
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0.24705882, 0.14901961, 0.19215687, 1)
+theme_override_constants/outline_size = 30
+theme_override_fonts/font = ExtResource("5_shanr")
+theme_override_font_sizes/font_size = 78
+text = "REPLAY"
+
+[node name="BackToMenu" type="Button" parent="CanvasLayer/Buttons" unique_id=864956423]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.749
+anchor_right = 0.5
+anchor_bottom = 0.758
+offset_left = 303.0
+offset_top = 419.808
+offset_right = 809.0
+offset_bottom = 496.448
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0.24705882, 0.14901961, 0.19215687, 1)
+theme_override_constants/outline_size = 30
+theme_override_fonts/font = ExtResource("5_shanr")
+theme_override_font_sizes/font_size = 78
+text = "BACK TO MENU"
+
 [connection signal="over" from="CanvasLayer/Timer" to="CanvasLayer" method="_on_timer_over"]
 [connection signal="timeout" from="CanvasLayer/Timer/Timer" to="CanvasLayer/Timer" method="_on_timer_timeout"]
 [connection signal="timeout" from="CanvasLayer/Timer2" to="CanvasLayer" method="_on_timer_2_timeout"]
+[connection signal="pressed" from="CanvasLayer/Buttons/Replay" to="CanvasLayer/Buttons" method="_on_replay_pressed"]
+[connection signal="pressed" from="CanvasLayer/Buttons/BackToMenu" to="CanvasLayer/Buttons" method="_on_back_to_menu_pressed"]

@@ -91,6 +91,7 @@ func update_tutorial() -> void:
 		middle_text.text = "3"
 		middle_text.pivot_offset = middle_text.size / 2
 		middle_text.scale = Vector2(2, 2)
+		Manager.tutorial_played = true
 
 
 func _on_timer_2_timeout() -> void:
@@ -111,15 +112,27 @@ func _on_timer_2_timeout() -> void:
 		
 
 func _on_timer_over() -> void:
-	var final_score: int = Manager.score
-	middle_text.text = "Time's up!\nScore: %d" % final_score
+	if Manager.score > Manager.quota:
+		middle_text.text = "Day %d complete\n Quota:%d Score: %d" % [Manager.current_day, Manager.quota, Manager.score]
+	elif Manager.score < Manager.quota:
+		middle_text.text = "Day %d failed\n Quota:%d Score: %d" % [Manager.current_day, Manager.quota, Manager.score]
+		Manager.failed = true
 	middle_text.label_settings.paragraph_spacing = 0
 	middle_text.show()
 	middle_text.scale = Vector2.ONE
 	Manager.game_over = true
-	Manager.score = 0
 	for ui in get_tree().get_nodes_in_group("ui"):
 			ui.visible = false
 	buttons.visible = true
+	
+func _process(delta: float) -> void:
+	if Manager.write_tip:
+		Manager.write_tip = false
+		middle_text.text = Manager.tip
+		middle_text.scale = Vector2.ONE
+		middle_text.show()
+		await get_tree().create_timer(1.5).timeout
+		if not Manager.game_over:
+			middle_text.hide()
 	
 	

@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://cvrpqsm480qd" path="res://Scripts/spritestack.gd" id="3_1sfmx"]
 [ext_resource type="Texture2D" uid="uid://bjy05bnn0nl45" path="res://Assets/car.png" id="4_yi23e"]
 [ext_resource type="Shader" uid="uid://cford3f0nph1v" path="res://Scripts/caroutline.gdshader" id="5_u41r7"]
+[ext_resource type="Texture2D" uid="uid://c6j53pvknqix" path="res://Assets/smoke.png" id="6_aky6y"]
+[ext_resource type="Script" uid="uid://be0yk7ul2qh7v" path="res://Scenes/tiremark.gd" id="7_aqss3"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_iqac1"]
 shader = ExtResource("5_u41r7")
@@ -13,6 +15,17 @@ shader_parameter/flat_color = Color(0.24705882, 0.14901961, 0.19215687, 1)
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_iqac1"]
 radius = 368.42105
 height = 1157.8948
+
+[sub_resource type="Gradient" id="Gradient_u41r7"]
+colors = PackedColorArray(0.35906908, 0.35906908, 0.35906908, 0.5294118, 0.34901962, 0.34901962, 0.34901962, 0)
+
+[sub_resource type="Curve" id="Curve_y3wrf"]
+_data = [Vector2(0.013071895, 0.010638356), 0.0, 0.0, 0, 0, Vector2(0.45751634, 0.7287234), 1.1097678, 1.1097678, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_argdw"]
+offsets = PackedFloat32Array(0, 0.8598575)
+colors = PackedColorArray(1, 1, 1, 0, 0.24705882, 0.14901961, 0.19215687, 0.38039216)
 
 [node name="Car" type="CharacterBody2D" unique_id=1507384482]
 script = ExtResource("1_go66d")
@@ -50,3 +63,40 @@ shape = SubResource("CapsuleShape2D_iqac1")
 zoom = Vector2(3, 3)
 
 [node name="CargoPoint" type="Marker2D" parent="." unique_id=1737644982]
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1486478412]
+visible = false
+show_behind_parent = true
+position = Vector2(-14.000001, 2)
+scale = Vector2(1.89, 1.89)
+amount = 16
+texture = ExtResource("6_aky6y")
+lifetime = 0.51
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector2(-1, 0)
+spread = 1.91
+gravity = Vector2(0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 50.0
+scale_amount_min = 0.2
+scale_amount_max = 0.5
+color_ramp = SubResource("Gradient_u41r7")
+
+[node name="Tire1" type="Marker2D" parent="." unique_id=1209818624]
+position = Vector2(-11, 4)
+
+[node name="Line2D" type="Line2D" parent="Tire1" unique_id=377721644]
+width = 3.0
+width_curve = SubResource("Curve_y3wrf")
+gradient = SubResource("Gradient_argdw")
+script = ExtResource("7_aqss3")
+
+[node name="Tire2" type="Marker2D" parent="." unique_id=522629789]
+position = Vector2(-11, -4)
+
+[node name="Line2D" type="Line2D" parent="Tire2" unique_id=1530263558]
+width = 3.0
+width_curve = SubResource("Curve_y3wrf")
+gradient = SubResource("Gradient_argdw")
+script = ExtResource("7_aqss3")

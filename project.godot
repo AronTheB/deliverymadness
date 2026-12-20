@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="deliverymadness"
-run/main_scene="uid://tvgevpq72kps"
+run/main_scene="uid://dgnbv0x6fj3tb"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 

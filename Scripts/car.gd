@@ -13,6 +13,8 @@ extends CharacterBody2D
 @onready var stack: Node2D=  $Stack
 @export var idle_turn = 5.0
 @onready var engine_sound: AudioStreamPlayer = $EngineSound
+@onready var particle: CPUParticles2D = $CPUParticles2D
+@onready var cargo_point = $CargoPoint
 
 var acceleration = Vector2.ZERO
 var steer_direction
@@ -30,14 +32,23 @@ func _physics_process(delta):
 	var speed_ratio := clampf(velocity.length() / 600.0, 0.0, 1.0)
 	engine_sound.pitch_scale = lerpf(0.6, 1.8, speed_ratio)
 	engine_sound.volume_db = lerpf(-30, -16, speed_ratio)
+	var gradient: Gradient = particle.color_ramp
+	var c: Color = gradient.get_color(0)
+	gradient.set_color(0, Color(c, lerpf(0.2, 1.0, speed_ratio)))
 	apply_friction(delta)
 	calculate_steering(delta)
 	var idle = not Input.is_action_pressed("ui_up") and not Input.is_action_pressed("ui_down")
 	if idle and steer_direction != 0 and velocity.length() < 35:
 		rotation += steer_direction * idle_turn * delta
 	velocity += acceleration * delta
+	var speed_before = velocity.length()
 	move_and_slide()
 	
+	if speed_before > 50 and get_slide_collision_count() > 0:
+		for i in get_slide_collision_count():
+			if get_slide_collision(i).get_collider().is_in_group("building"):
+				for box in cargo_point.get_children():
+					box.hit()
 
 func apply_friction(delta):
 	if acceleration == Vector2.ZERO and velocity.length() < 5:

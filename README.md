@@ -15,3 +15,6 @@
 </p>
 <p><strong>Assets:</strong></p>
 <p>Kenney.nl - Tiny town and city</p>
+
+
+AI use: Ai was used was used for debugging and for minor features. No generative AI assets can be found in the game
